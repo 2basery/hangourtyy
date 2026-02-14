@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hanjora ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4e88, #ff99ac);
+    color: white;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    margin-top: 8vh;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4e88;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.timer-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+}
+
+.timer-numbers {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.time-box {
+    background: white;
+    color: #ff4e88;
+    padding: 15px;
+    border-radius: 15px;
+    width: 70px;
+}
+
+.time-box span {
+    font-size: 22px;
+    font-weight: bold;
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+<div id="page1" class="page active">
+    <h1>Do you love me? ❤️</h1>
+    <button onclick="goNext()">Yes 💖</button>
+    <button onclick="wrongAnswer()">No 😢</button>
+    <p id="wrong" class="hidden">Wrong answer 😌 Try again.</p>
+</div>
+
+<!-- الصفحة التانية -->
+<div id="page2" class="page">
+    <img src="love.jpg" class="photo">
+
+    <h1>To My Beautiful Hager ❤️</h1>
+
+    <button onclick="showTimer()">اضغطي هنا عشان تشوفي احنا بقالنا قد ايه مع بعض ⏳💕</button>
+
+    <!-- التايمر -->
+    <div id="timerSection" class="hidden">
+        <div class="timer-card">
+            <h2>💖 Our Love Timer 💖</h2>
+            <div class="timer-numbers">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    يوم
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    ساعة
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    دقيقة
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    ثانية
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p>
+        لولو حبيبي 🤍<br><br>
+        النهارده يوم ملوش معني بالنسبالي بجد عشان كل ايامي معاكي احلي من بعض<br><br>
+        حتي لما بيبقي في مشاكل بيننا برضو بفض احبك وبحترمك اكتر ان قد ايه انتي جميله وعسل ومحافظه علينا بشكل غريب<br><br>
+        بجد من اول يوم وانتي كل شويه بتخليني احبك اكتر من اليوم الي قبله<br><br>
+        ربنا يخليكي يا روحي ونفضل حبايب طول العمر 🤍✨
+    </p>
+
+</div>
+
+<script>
+
+function goNext() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function wrongAnswer() {
+    document.getElementById("wrong").style.display = "block";
+}
+
+function showTimer() {
+    document.getElementById("timerSection").style.display = "block";
+}
+
+// يبدأ من 125 يوم
+const startDate = new Date();
+startDate.setDate(startDate.getDate() - 125);
+
+function updateTimer() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+</script>
+
+</body>
+</html>
